@@ -83,11 +83,13 @@ The order form implements a **vim-inspired dual-mode navigation**:
 - User types search query (e.g., "pickaddr", "phone", "dest")
 - System performs fuzzy/substring matching against field names
 - As user types, system narrows down matches
-- When single unambiguous match found, field gets highlighted/pre-selected
+- Top match is always highlighted (first result focused)
+- As query narrows, highlight updates to best match
+- User should type more characters to refine if the wrong field is highlighted
 - Visual indicator shows current mode (e.g., "COMMAND" label, different background)
 
 **Exit Command Mode**:
-- Press `Enter` or `Space`: Focus matched field and enter Insert Mode
+- Press `Enter` or `Tab`: Focus highlighted field and enter Insert Mode
 - Press `Escape`: Clear search, remain in Command Mode
 
 **Search Matching Algorithm**:
@@ -99,20 +101,22 @@ The order form implements a **vim-inspired dual-mode navigation**:
 **Example Flow**:
 ```
 1. User presses Escape → Command Mode active
-2. User types "pick" → Matches: "Pickup Address", "Pickup Time"
-3. User types "addr" → Single match: "Pickup Address"
-4. Field highlights automatically
-5. User presses Enter → Focus "Pickup Address", enter Insert Mode
+2. User types "pick" → Top match: "Pickup Address" (highlighted), also matches: "Pickup Time"
+3. User could press Enter now to focus "Pickup Address" (top match)
+4. Or type "addr" to narrow → "Pickup Address" is only match, still highlighted
+5. User presses Enter or Tab → Focus "Pickup Address", enter Insert Mode
 6. User can now type the address
 ```
 
 #### 3.2.2 Insert Mode
 **Purpose**: Edit field values and navigate between fields
 
+**Default mode**: Insert Mode is the initial mode when the page loads.
+
 **Activation**:
-- Press `Enter` or `Space` on a focused field (from Command Mode)
+- Press `Enter` or `Tab` on a highlighted field (from Command Mode)
 - Click on a field
-- Tab navigation to a field
+- Page load (default mode — first field focused)
 
 **Behavior**:
 - Selected field is editable
@@ -120,11 +124,10 @@ The order form implements a **vim-inspired dual-mode navigation**:
 - Visual indicator shows current mode (e.g., "INSERT" label)
 
 **Navigation in Insert Mode**:
-- `Tab`: Move to next field
-- `Shift + Tab`: Move to previous field
-- Field remains in Insert Mode
+- `Tab`: Move to next field (stays in Insert Mode)
+- `Shift + Tab`: Move to previous field (stays in Insert Mode)
 - `Arrow Up/Down`: Navigate autocomplete suggestions (for address fields)
-- `Enter`: Select first autocomplete suggestion (if dropdown is open) or move to next field
+- `Enter`: Select first autocomplete suggestion (if dropdown is open)
 
 **Exit Insert Mode**:
 - Press `Escape`: Return to Command Mode, blur current field, close autocomplete dropdown
@@ -134,7 +137,7 @@ The order form implements a **vim-inspired dual-mode navigation**:
 - Real-time filtering as user types
 - First suggestion automatically highlighted
 - `Enter` key selects first highlighted suggestion
-- `Arrow keys` allow manual selection of other suggestions
+- `Arrow Up/Down` allow manual selection of other suggestions before pressing `Enter`
 
 **Example Flow**:
 ```
@@ -210,7 +213,7 @@ The order form implements a **vim-inspired dual-mode navigation**:
 
 **Keyboard Shortcuts (in Command Mode)**:
 - `Ctrl/Cmd + S`: Submit order
-- `Ctrl/Cmd + R`: Reset form
+- `Ctrl/Cmd + Shift + X`: Reset form
 - `Escape`: Clear search/return to neutral Command Mode
 
 ---
@@ -241,7 +244,7 @@ Display real-time status of active taxi trips
 **Order Object**:
 ```javascript
 {
-  id: string,
+  id: string,             // Generated via crypto.randomUUID()
   pickupAddress: string,
   destinationAddress: string,
   passengerName: string,
@@ -294,18 +297,18 @@ Example addresses:
 
 ### 6.1 Creating a New Order (Power User Flow)
 
-1. User arrives at Order page
-2. Press `Escape` → Enter Command Mode
-3. Type "pick" → Field "Pickup Address" highlighted
-4. Press `Enter` → Insert Mode, focus on Pickup Address
+1. User arrives at Order page → Insert Mode, first field focused
+2. User can start typing immediately, or press `Escape` → Command Mode
+3. Type "pick" → "Pickup Address" highlighted (top match)
+4. Press `Enter` or `Tab` → Insert Mode, focus on Pickup Address
 5. Type address value
 6. Press `Escape` → Command Mode
-7. Type "dest" → Field "Destination Address" highlighted
-8. Press `Enter` → Insert Mode
+7. Type "dest" → "Destination Address" highlighted
+8. Press `Enter` or `Tab` → Insert Mode
 9. Type destination value
 10. Press `Escape` → Command Mode
-11. Type "phone" → Field "Passenger Phone" highlighted
-12. Press `Enter` → Insert Mode
+11. Type "phone" → "Passenger Phone" highlighted
+12. Press `Enter` or `Tab` → Insert Mode
 13. Enter phone number
 14. Press `Escape` → Command Mode
 15. Press `Ctrl + S` → Submit order
@@ -412,7 +415,7 @@ Example addresses:
    - **Future Phase**: Integration with Google Maps/Mapbox API for real geocoding
 
 5. **Data Persistence**: localStorage
-   - Form drafts auto-save to localStorage
+   - Form drafts auto-save to localStorage on debounce (300ms after last keystroke)
    - Recover unsaved work on page reload
    - Clear on successful submission
 
@@ -438,6 +441,6 @@ Example addresses:
 
 ---
 
-**Document Version**: 1.0
+**Document Version**: 1.1
 **Last Updated**: 2026-03-03
 **Status**: Approved
