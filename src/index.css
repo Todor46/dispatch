@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #1a1b2e;
+  --color-bg-secondary: #232538;
+  --color-bg-field: #2a2d42;
+  --color-bg-field-focused: #323654;
+  --color-bg-field-filled: #2a2d42;
+  --color-bg-dropdown: #2a2d42;
+  --color-bg-dropdown-hover: #383c5a;
+  --color-border-default: #3d4168;
+  --color-border-focused: #6c72cb;
+  --color-border-filled: #4a7c59;
+  --color-text-primary: #e2e4f0;
+  --color-text-secondary: #9498b8;
+  --color-text-label: #8388a8;
+  --color-text-value: #c8cce0;
+  --color-accent-insert: #4ade80;
+  --color-accent-command: #f59e0b;
+  --color-accent-submit: #6c72cb;
+  --color-accent-danger: #ef4444;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+}
