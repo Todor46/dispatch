@@ -113,7 +113,7 @@ export default function OrderForm() {
     return (
       <div
         key={key}
-        className={`transition-all duration-150 ${
+        className={` duration-150 ${
           secondary ? "opacity-70 ring-1 ring-accent-command/20 rounded" : ""
         }`}
       >

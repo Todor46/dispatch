@@ -69,7 +69,7 @@ const AddressAutocomplete = forwardRef(function AddressAutocomplete(
     return (
       <div
         onClick={onFocus}
-        className={`px-3 py-1.5 rounded cursor-pointer border transition-all duration-150 ${
+        className={`px-3 py-1.5 rounded cursor-pointer border  duration-150 ${
           highlighted
             ? "bg-accent-command/10 border-accent-command/50"
             : isFilled
@@ -90,7 +90,7 @@ const AddressAutocomplete = forwardRef(function AddressAutocomplete(
 
   return (
     <div className="relative">
-      <div className="px-3 py-2 rounded border border-border-focused bg-bg-field-focused transition-all duration-150">
+      <div className="px-3 py-2 rounded border border-border-focused bg-bg-field-focused  duration-150">
         <label className="text-text-label text-xs block mb-1">{label}</label>
         <input
           ref={inputRef}

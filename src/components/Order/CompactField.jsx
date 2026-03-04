@@ -11,7 +11,7 @@ const CompactField = forwardRef(function CompactField(
     return (
       <div
         onClick={onFocus}
-        className={`px-3 py-1.5 rounded cursor-pointer border transition-all duration-150 ${
+        className={`px-3 py-1.5 rounded cursor-pointer border  duration-150 ${
           highlighted
             ? "bg-accent-command/10 border-accent-command/50"
             : isFilled
@@ -34,7 +34,7 @@ const CompactField = forwardRef(function CompactField(
     "w-full bg-transparent text-text-primary placeholder-text-secondary/40 focus:outline-none";
 
   return (
-    <div className="px-3 py-2 rounded border border-border-focused bg-bg-field-focused transition-all duration-150">
+    <div className="px-3 py-2 rounded border border-border-focused bg-bg-field-focused  duration-150">
       <label className="text-text-label text-xs block mb-1">{label}</label>
       {type === "textarea" ? (
         <textarea
